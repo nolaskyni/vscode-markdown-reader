@@ -46,6 +46,25 @@ changing them:
 - Prefer VS Code's built-in features and existing markdown-it plugins to new
   parsing code.
 
+## Maintain the Repository
+
+Follow these repository-specific maintenance rules:
+
+- Submit changes to the default branch through pull requests. The `main` ruleset
+  requires the `check` status to pass before a merge.
+- Keep repository-only files, such as `.github/**`, out of the extension
+  package. When changing package contents or `.vscodeignore`, run
+  `npx vsce ls --no-dependencies` and inspect the listed files.
+- Treat updates to markdown-it plugins as rendering changes, even when the
+  checks pass. Review their output changes and run the unit and VS Code
+  integration tests before merging the update.
+- Use the weekly stable VS Code compatibility workflow to detect upstream
+  regressions. Don't raise the minimum VS Code version only because a later
+  version passes.
+- Don't publish the extension or create an automated publishing path without
+  explicit approval. Release and support-boundary decisions remain open in
+  `plans/`.
+
 ## Verify Changes
 
 Check changes as follows:
