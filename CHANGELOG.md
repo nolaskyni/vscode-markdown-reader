@@ -28,4 +28,10 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   that the preview renders: `github`, the default, or `obsidian`, which adds
   inline footnotes, such as `^[text]`
 
+### Fixed
+
+- Uneven strokes in light and double box-drawing diagrams in unlabelled and
+  `text` fences in the Markdown preview. This includes mixed single and double
+  corners, tees, and crosses. Copying still returns the original characters.
+
 [unreleased]: https://github.com/nolaskyni/vscode-markdown-reader/commits/main

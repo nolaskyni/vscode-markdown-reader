@@ -5,6 +5,7 @@
  *   `test/vscode/` check the same syntax in VS Code's own renderer.
  */
 
+import {Window} from 'happy-dom';
 import MarkdownIt from 'markdown-it';
 import {describe, expect, test} from 'vitest';
 import {addPreviewSyntax} from './preview-syntax.ts';
@@ -87,6 +88,93 @@ describe('addPreviewSyntax', () => {
     expect(markdownIt.render(source, {isObsidian: false})).toBe(
       new MarkdownIt({html: true}).render(source),
     );
+  });
+
+  test.each(['', 'text'])(
+    'draws a single horizontal stroke through the junction in a "%s" fence',
+    (language) => {
+      const html = render(`\`\`\`${language}\n┌──┬──┐\n\`\`\`\n`);
+
+      expect(html).toMatch(/<svg [^>]*aria-hidden="true"/);
+      expect(html).toMatch(/\bM1 1H13\b/);
+      expect(html).toMatch(/\bM7 1V2\b/);
+    },
+  );
+
+  test('joins the inner and outer strokes of a double-line box at its corners', () => {
+    const html = render('```text\n╔══╗\n║  ║\n╚══╝\n```\n');
+
+    expect(html).toMatch(/\bM0\.75 0\.875H7\.25\b/);
+    expect(html).toMatch(/\bM1\.25 1\.125H6\.75\b/);
+    expect(html).toMatch(/\bM0\.75 0\.875V5\.125\b/);
+    expect(html).toMatch(/\bM1\.25 1\.125V4\.875\b/);
+  });
+
+  test('draws the single divider as one stroke between the inner rails', () => {
+    const diagram = '╔══╤══╗\n║  │  ║\n╚══╧══╝\n';
+    const html = render(`\`\`\`text\n${diagram}\`\`\`\n`);
+    const {document} = new Window();
+    document.body.innerHTML = html;
+
+    expect(document.querySelectorAll('code svg')).toHaveLength(1);
+    expect(html).toMatch(/\bM7 1\.125V4\.875\b/);
+    expect(document.querySelector('code')?.textContent).toBe(diagram);
+  });
+
+  test('joins a continuous double divider to the single strokes of a light box', () => {
+    const html = render('```text\n┌──╥──┐\n│  ║  │\n└──╨──┘\n```\n');
+
+    expect(html).toMatch(/\bM1 1H13\b/);
+    expect(html).toMatch(/\bM1 5H13\b/);
+    expect(html).toMatch(/\bM6\.75 1V5\b/);
+    expect(html).toMatch(/\bM7\.25 1V5\b/);
+  });
+
+  test('keeps the center open at a double crossing', () => {
+    const html = render('```text\n   ║\n═══╬═══\n   ║\n```\n');
+
+    expect(html).toMatch(/\bM0 2\.875H6\.75\b/);
+    expect(html).toMatch(/\bM7\.25 2\.875H14\b/);
+    expect(html).toMatch(/\bM6\.75 0V2\.875\b/);
+    expect(html).toMatch(/\bM6\.75 3\.125V6\b/);
+  });
+
+  test.each(Array.from('═║╒╓╔╕╖╗╘╙╚╛╜╝╞╟╠╡╢╣╤╥╦╧╨╩╪╫╬'))(
+    'draws an overlay for the surveyed glyph %s',
+    (glyph) => {
+      const html = render(`\`\`\`text\n──\n${glyph}\n\`\`\`\n`);
+
+      expect(html).toContain(
+        `<span class="markdown-reader-box-text">${glyph}</span>`,
+      );
+      expect(html).toMatch(/\bM[\d.]+ [2-4][\d.]*[HV][\d.]+/);
+    },
+  );
+
+  test.each([
+    '  ┌─────┐\n  │ <&> │\n  └─────┘\n',
+    '  ╔═════╗\n  ║ <&> ║\n  ╚═════╝\n',
+  ])(
+    'keeps the original diagram text, including spaces and HTML literals',
+    (diagram) => {
+      const {document} = new Window();
+      document.body.innerHTML = render(`\`\`\`\n${diagram}\`\`\`\n`);
+
+      expect(document.querySelector('code')?.textContent).toBe(diagram);
+      expect(document.querySelector('code svg')).not.toBeNull();
+    },
+  );
+
+  test.each([
+    ['a language fence', '```python\n# ┌──┐\n```\n'],
+    ['an indented code block', '    ┌──┐\n'],
+    ['inline code', '`┌──┐`\n'],
+    ['a block with mixed weights', '```text\n┌──┒\n```\n'],
+    ['a block with dashed strokes', '```text\n┌──┄┐\n```\n'],
+    ['a block with rounded corners', '```text\n╭──╮\n```\n'],
+    ['a block without a repeated stroke', '```text\n┌─┐\n```\n'],
+  ])('leaves box-drawing characters in %s as text', (_, source) => {
+    expect(render(source)).toBe(new MarkdownIt({html: true}).render(source));
   });
 
   test('uses the GitHub flavor without `flavorOf`', () => {
