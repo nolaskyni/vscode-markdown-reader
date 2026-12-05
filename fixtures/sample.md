@@ -116,6 +116,71 @@ A footnote reference inside a code block.[^first]
 Expected: the block shows its source as written, with no checkbox, alert, or
 footnote link.
 
+## Box Drawing
+
+```text
+────────────────────────────────────
+
+┌────────┬─────────┐
+│ Source │ Preview │
+├────────┼─────────┤
+│ Text   │ Strokes │
+└────────┴─────────┘
+```
+
+Expected: the isolated horizontal line has no visible changes in thickness. The
+box strokes meet at every corner and junction. Selecting or copying the block
+returns its original characters and spacing.
+
+```text
+════════════════════════════════════
+
+╔════════════════════╗
+║ Two parallel lines ║
+╚════════════════════╝
+```
+
+Expected: both strokes stay distinct and meet their matching stroke at each
+corner. Selecting or copying the block returns the original double-line
+characters.
+
+```text
+╔══╤══╗
+║  │  ║
+╚══╧══╝
+```
+
+Expected: the single divider meets the inner stroke at the top and bottom. Both
+horizontal strokes stay continuous across each junction.
+
+```text
+┌──╥──┐
+│  ║  │
+└──╨──┘
+```
+
+Expected: both strokes of the double divider meet the single top and bottom
+borders.
+
+```text
+╔══╦══╗  ╒═════╕  ╓─────╖
+║  ║  ║  │     │  ║     ║
+╠══╬══╣  ╞═════╡  ╟─────╢
+║  ║  ║  │     │  ║     ║
+╚══╩══╝  ╘═════╛  ╙─────╜
+```
+
+Expected: double and mixed corners and side junctions connect without closing
+the space between parallel strokes. The double crossing has an open center.
+
+```text
+╭─────╮
+│Text │
+╰─────╯
+```
+
+Expected: the block with rounded corners still renders as text.
+
 ## Tables
 
 | Feature    | Preview | Notebook | Notes                                                                    |

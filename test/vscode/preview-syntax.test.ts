@@ -27,6 +27,29 @@ async function render(source: string): Promise<string> {
 }
 
 suite('markdown.api.render', () => {
+  test('draws a box in a plain fence without losing the scroll-sync class', async () => {
+    const html = await render('```text\n┌──┬──┐\n```\n');
+
+    assert.match(html, /<(?:pre|code) [^>]*class="[^"]*\bcode-line\b/);
+    assert.match(html, /<path d="M1 1H13\b/);
+    assert.match(html, />┌──┬──┐<\/span>/);
+  });
+
+  test('draws both horizontal strokes in a double-line box', async () => {
+    const html = await render('```text\n╔══╗\n║  ║\n╚══╝\n```\n');
+
+    assert.match(html, /\bM0\.75 0\.875H7\.25\b[^"]*M1\.25 1\.125H6\.75\b/);
+    assert.match(html, />╔══╗<\/span>/);
+  });
+
+  test('draws a single divider inside a double-line box', async () => {
+    const html = await render('```text\n╔══╤══╗\n║  │  ║\n╚══╧══╝\n```\n');
+
+    assert.equal(html.match(/<svg\b/g)?.length, 1);
+    assert.match(html, /\bM7 1\.125V4\.875\b/);
+    assert.match(html, />│<\/span>/);
+  });
+
   test('renders task list items as disabled checkboxes', async () => {
     const html = await render('- [x] Done\n- [ ] To do\n');
 

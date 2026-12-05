@@ -6,6 +6,7 @@
 import {tasklist} from '@mdit/plugin-tasklist';
 import type {Env, MarkdownIt} from 'markdown-it';
 import {addAlerts} from './alerts.ts';
+import {addBoxDrawing} from './box-drawing.ts';
 import {addFlavorRule, renderFlavor} from './flavor.ts';
 import type {PreviewFlavor} from './flavor.ts';
 import {addFootnotes} from './footnotes.ts';
@@ -21,7 +22,7 @@ export interface PreviewSyntaxOptions {
 
 /**
  * Adds Markdown Reader's preview syntax to a markdown-it instance: task lists,
- * GitHub alerts, and footnotes, plus the syntax of the render's flavor. The
+ * GitHub alerts, footnotes, and smooth strokes in plain box diagrams. The
  * Obsidian flavor adds inline footnotes.
  *
  * Task lists render as disabled checkboxes, which the reader can't toggle. Each
@@ -40,6 +41,7 @@ export function addPreviewSyntax(
   return markdownIt
     .use(tasklist, {disabled: true, label: true})
     .use(addAlerts)
+    .use(addBoxDrawing)
     .use(addFootnotes, {areInlineFootnotesRendered: isObsidian});
 }
 
