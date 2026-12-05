@@ -52,3 +52,12 @@ jobs:
 
       - name: Run VS Code integration tests
         run: xvfb-run -a npm run test:vscode
+
+      - name: Check the extension package contents
+        run: |
+          package_files="$(npx vsce ls --no-dependencies)"
+          printf '%s\n' "$package_files"
+          if printf '%s\n' "$package_files" | grep -q '^\.github/'; then
+            echo '.github files must not ship in the extension package' >&2
+            exit 1
+          fi
