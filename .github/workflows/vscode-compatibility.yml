@@ -1,0 +1,36 @@
+name: VS Code compatibility
+
+on:
+  schedule:
+    - cron: 0 12 * * 1
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vscode-compatibility
+  cancel-in-progress: true
+
+jobs:
+  test-stable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the extension and integration tests
+        run: npm run build
+
+      - name: Test against stable VS Code
+        run: xvfb-run -a npx vscode-test --code-version stable

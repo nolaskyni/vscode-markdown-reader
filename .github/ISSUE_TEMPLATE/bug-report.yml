@@ -1,0 +1,110 @@
+name: Rendering bug
+description:
+  Report Markdown that renders incorrectly in the preview or a notebook cell
+title: '[Bug]: '
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Include enough information to reproduce the rendering problem. Don't
+        include private text or files.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the rendering problem and where you saw it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal Markdown
+      description: Add the smallest Markdown sample that reproduces the problem.
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Describe how the preview or notebook cell should render.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: view
+    attributes:
+      label: Affected view
+      options:
+        - Markdown preview
+        - Notebook Markdown cell
+        - Both
+    validations:
+      required: true
+
+  - type: dropdown
+    id: flavor
+    attributes:
+      label: Preview flavor
+      description: Ignore this field for a problem in a notebook Markdown cell.
+      options:
+        - GitHub
+        - Obsidian
+        - Not applicable
+    validations:
+      required: true
+
+  - type: input
+    id: vscode-version
+    attributes:
+      label: VS Code version
+      placeholder: '1.146.0'
+    validations:
+      required: true
+
+  - type: input
+    id: extension-version
+    attributes:
+      label: Markdown Reader version
+      placeholder: '0.1.0'
+    validations:
+      required: true
+
+  - type: input
+    id: operating-system
+    attributes:
+      label: Operating system
+      placeholder: macOS 15, Windows 11, or Ubuntu 24.04
+    validations:
+      required: true
+
+  - type: input
+    id: theme
+    attributes:
+      label: VS Code theme
+      description: Include whether the theme is built in or a third-party theme.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description:
+        Add screenshots or other details that help reproduce the problem.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I reproduced the problem with only Markdown Reader enabled.
+          required: true
+        - label: I removed private information from the report.
+          required: true
