@@ -25,7 +25,7 @@ describe('addPreviewSyntax', () => {
       '<ul class="task-list-container">\n' +
         '<li class="task-list-item"><label class="task-list-item-label">' +
         '<input type="checkbox" class="task-list-item-checkbox" disabled="disabled">' +
-        ' Write tests</label></li>\n' +
+        'Write tests</label></li>\n' +
         '</ul>\n',
     );
   });

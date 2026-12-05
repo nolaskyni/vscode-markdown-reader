@@ -108,37 +108,32 @@ function renderFootnoteCaption(
  *
  * @param tokens - The document's tokens.
  * @param index - The position of the `footnote_anchor` token in `tokens`.
- * @param options - The markdown-it options.
- * @param environment - The render environment, which can set the document ID
- *   that prefixes the link's target.
- * @param renderer - The renderer, whose `footnote_anchor_name` rule gives the
- *   name that the reference's ID uses.
+ * @param _options - The markdown-it options, which the renderer doesn't use.
+ * @param _environment - The render environment, which the renderer doesn't use.
+ * @param renderer - The renderer, which formats the link's token attributes.
  * @returns The back link's HTML, preceded by a space.
- * @throws {Error} If the renderer has no `footnote_anchor_name` rule.
+ * @throws {Error} If the plugin's back-link token has no `href`.
  */
 function renderFootnoteBackLink(
   tokens: Token[],
   index: number,
-  options: Required<MarkdownItOptions>,
-  environment: Env | undefined,
+  _options: Required<MarkdownItOptions>,
+  _environment: Env | undefined,
   renderer: Renderer,
 ): string {
-  const anchorName = renderer.rules['footnote_anchor_name'];
-  if (anchorName === undefined) {
+  const token = tokens[index];
+  if (token === undefined || token.attrGet('href') === null) {
     throw new Error(
-      'Expected the footnote plugin to define `footnote_anchor_name`',
+      `Expected footnote token at index ${index} to have an href`,
     );
   }
   const {id, subId} = footnotePosition(tokens, index);
-  const name = anchorName(tokens, index, options, environment, renderer);
   const noteNumber = id + 1;
-  const target =
-    subId === 0 ? `footnote-ref${name}` : `footnote-ref${name}:${subId}`;
   const label = subId === 0 ? `${noteNumber}` : `${noteNumber}-${subId + 1}`;
   const text =
     subId === 0 ? BACK_ARROW : `${BACK_ARROW}<sup>${subId + 1}</sup>`;
   return (
-    ` <a href="#${target}" class="footnote-backref" ` +
+    ` <a${renderer.renderAttrs(token)} ` +
     `aria-label="Back to reference ${label}">${text}</a>`
   );
 }
