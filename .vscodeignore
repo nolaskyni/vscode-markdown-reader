@@ -1,6 +1,7 @@
 .*
 .vscode/**
 .vscode-test/**
+.github/**
 **/*.map
 AGENTS.md
 fixtures/**
