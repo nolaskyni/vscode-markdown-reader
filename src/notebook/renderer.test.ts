@@ -17,7 +17,7 @@ function contextWith(
   return {
     getRenderer,
     getState: () => undefined,
-    setState: () => {},
+    setState: (): void => {},
     workspace: {isTrusted: true},
   };
 }
@@ -29,7 +29,7 @@ afterEach(() => {
 describe('activate', () => {
   test('requests the built-in Markdown renderer', async () => {
     const getRenderer = vi.fn<GetRenderer>(async (): Promise<RendererApi> => ({
-      renderOutputItem: () => {},
+      renderOutputItem: (): void => {},
     }));
 
     await activate(contextWith(undefined, getRenderer));
