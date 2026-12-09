@@ -43,7 +43,7 @@ folder's `.vscode/settings.json` file:
 To preserve line breaks within paragraphs in the preview, also set
 `markdown.preview.breaks` to `true`.
 
-## Install from Source
+## Install from source
 
 You need VS Code 1.146 or later, Git, and Node.js 22.18 or later. To install
 Markdown Reader, follow these steps:
@@ -86,7 +86,7 @@ Markdown Reader, follow these steps:
 
 For changes by version, see the [changelog](CHANGELOG.md).
 
-## Report a Bug
+## Report a bug
 
 To report a rendering bug,
 [open a GitHub issue](https://github.com/nolaskyni/vscode-markdown-reader/issues).
@@ -95,7 +95,7 @@ preview or a notebook cell), and a short Markdown example that reproduces it. If
 the problem is in the preview, include your `markdownReader.preview.flavor`
 setting.
 
-## AI Usage
+## AI usage
 
 AI assists with designing, writing, reviewing, and testing the extension, with
 human review.
