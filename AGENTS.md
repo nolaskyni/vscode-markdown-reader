@@ -1,10 +1,10 @@
-# Agent Instructions
+# Agent instructions
 
 This repository contains Markdown Reader, a VS Code extension that styles the
 Markdown preview and notebook Markdown cells. Keep instructions for agents
 working in this repository in this file.
 
-## Before You Begin
+## Before you begin
 
 Before proposing changes, read the files that you plan to change and, if one
 exists, the plan in `plans/`. Git ignores the `plans/` folder, so a clone might
@@ -28,7 +28,7 @@ To install the skills, run the following command:
 npx skills add nolaskyni/skills
 ```
 
-## Follow the Approved Design
+## Follow the approved design
 
 The following rules record decisions that the user approved. Ask the user before
 changing them:
@@ -46,7 +46,7 @@ changing them:
 - Prefer VS Code's built-in features and existing markdown-it plugins to new
   parsing code.
 
-## Maintain the Repository
+## Maintain the repository
 
 Follow these repository-specific maintenance rules:
 
@@ -65,7 +65,7 @@ Follow these repository-specific maintenance rules:
   explicit approval. Release and support-boundary decisions remain open in
   `plans/`.
 
-## Verify Changes
+## Verify changes
 
 Check changes as follows:
 
@@ -79,15 +79,15 @@ Check changes as follows:
 - Report which checks ran, what they establish, and what remains unverified.
   Don't describe untested behavior as working.
 
-## Update the Changelog
+## Update the changelog
 
 Record each change that users notice in the `CHANGELOG.md` file, under the
 "Unreleased" heading, by following
 [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). Give a version
 its own heading and date only when it's released.
 
-## Write Commit Messages
+## Write commit messages
 
 Follow `commit-message-guidelines` for commit messages. Don't add agent
-co-author trailers to commits. The README's "AI Usage" section discloses how
+co-author trailers to commits. The README's "AI usage" section discloses how
 agents contribute to this repository.
