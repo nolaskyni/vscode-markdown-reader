@@ -12,21 +12,9 @@ not have one. Check the working tree and preserve unrelated changes. Limit
 changes to the requested work, and report unrelated issues without fixing them
 unless the user approves.
 
-Use the following skills from the
-[`nolaskyni/skills`](https://github.com/nolaskyni/skills) repository:
-
-- For building or changing the extension, follow `collaborative-coding`. It
-  defines how to clarify scope, plan, check in, and report results.
-- For code, Markdown, and configuration, follow `coding-standards` and its
-  relevant language references.
-- For documentation prose, including comments and commit messages, follow
-  `technical-writing-guidelines`.
-
-To install the skills, run the following command:
-
-```sh
-npx skills add nolaskyni/skills
-```
+Use `coding-standards` and `technical-writing-guidelines` for relevant project
+conventions. Use `collaborative-coding` only on request. Write a plan only on
+request or for work spanning sessions.
 
 ## Follow the approved design
 
@@ -69,7 +57,10 @@ Follow these repository-specific maintenance rules:
 
 Check changes as follows:
 
-- Write a failing test before changing how syntax renders.
+- For behavior changes, save and run a test through the production path. Derive
+  the expectation independently from the requirement or a worked example. Show
+  the assertion failing for the intended reason on the original bug or a
+  plausible fault in a disposable copy, then passing on the final code.
 - Check the Markdown preview and notebook Markdown cells separately, because
   they use different renderers. Each section of the `fixtures/sample.md` file
   and each cell of the `fixtures/sample.ipynb` file states what a correct
