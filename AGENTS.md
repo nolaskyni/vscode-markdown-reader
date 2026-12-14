@@ -88,6 +88,5 @@ its own heading and date only when it's released.
 
 ## Write commit messages
 
-Follow `commit-message-guidelines` for commit messages. Don't add agent
-co-author trailers to commits. The README's "AI usage" section discloses how
-agents contribute to this repository.
+Follow `commit-message-guidelines` for commit messages. The README's "AI usage"
+section discloses how agents contribute to this repository.
